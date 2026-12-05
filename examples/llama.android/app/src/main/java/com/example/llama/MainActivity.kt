@@ -122,11 +122,12 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 if (stableState is InferenceEngine.State.Error) {
+                    val initializationError = stableState.exception
                     try {
                         withContext(Dispatchers.IO) { engine.cleanUp() }
                         stableState = engine.state.value
                     } catch (_: Exception) {
-                        throw stableState.exception
+                        throw initializationError
                     }
                 }
 
