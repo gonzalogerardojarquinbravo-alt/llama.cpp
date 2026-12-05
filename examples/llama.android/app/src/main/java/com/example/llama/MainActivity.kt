@@ -369,7 +369,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun safeModelName(displayName: String?, metadata: GgufMetadata): String {
-        val rawName = displayName?.takeIf { it.isNotBlank() } ?: metadata.filename() ?: "melanie-model"
+        val rawName = displayName?.takeIf { it.isNotBlank() } ?: metadata.filename() ?: "miel-model"
         val filename = rawName.substringAfterLast('/').substringAfterLast('\\')
         val withoutExtension = if (filename.endsWith(GGUF_EXTENSION, ignoreCase = true)) {
             filename.dropLast(GGUF_EXTENSION.length)
@@ -380,7 +380,7 @@ class MainActivity : AppCompatActivity() {
             .replace(Regex("[^A-Za-z0-9._-]"), "_")
             .trim('.', '_')
             .take(MAX_MODEL_NAME_LENGTH)
-            .ifBlank { "melanie-model" }
+            .ifBlank { "miel-model" }
         return "$baseName$GGUF_EXTENSION"
     }
 
@@ -601,12 +601,12 @@ class MainActivity : AppCompatActivity() {
         private const val PROGRESS_INTERVAL_MS = 180L
         private const val BYTES_PER_MEGABYTE = 1024.0 * 1024.0
         private const val SYSTEM_PROMPT =
-            "Eres Melanie, una asistente útil, cercana y clara. Responde en español salvo que te pidan otro idioma."
+            "Eres Miel, una asistente útil, cercana y clara. Responde en español salvo que te pidan otro idioma."
     }
 }
 
 private object LogError {
-    private const val TAG = "Melanie"
+    private const val TAG = "Miel"
     fun record(error: Throwable) = android.util.Log.e(TAG, error.message ?: "Error", error)
 }
 

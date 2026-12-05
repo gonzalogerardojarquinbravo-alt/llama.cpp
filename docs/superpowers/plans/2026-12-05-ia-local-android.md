@@ -1,4 +1,4 @@
-# Melanie Android Implementation Plan
+# Miel Android Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- App language is Spanish; display name is “Melanie”.
+- App language is Spanish; display name is “Miel”.
 - Support Android API 33 or newer and target `arm64-v8a`.
 - Keep model inference on-device; do not add network permission or cloud dependency.
 - Use the existing GGUF import flow and copy selected model into app-private storage.
@@ -44,7 +44,7 @@
 
 **Steps:**
 
-- [x] Set `applicationId` to `com.local.ialocal`, keep `namespace` as `com.example.llama`, and set the display name to `Melanie`.
+- [x] Set `applicationId` to `com.local.ialocal`, keep `namespace` as `com.example.llama`, and set the display name to `Miel`.
 - [x] Replace the sample's metadata-first layout with a Spanish chat surface: app/model header, scrollable message list, empty state, text entry, send/stop control, and clear/new-chat action.
 - [x] Apply a restrained dark palette and matching launcher icon; keep controls legible in Android's edge-to-edge layout.
 - [ ] Run the Android debug build once the integrated implementation is complete; expected output is a debug APK with application ID `com.local.ialocal`.

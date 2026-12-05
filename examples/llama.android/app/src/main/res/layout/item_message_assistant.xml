@@ -16,7 +16,7 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:text="M"
-        android:textColor="@color/melanie_primary"
+        android:textColor="@color/miel_primary"
         android:textSize="13sp" />
 
     <TextView
@@ -30,6 +30,6 @@
         android:paddingTop="10dp"
         android:paddingEnd="14dp"
         android:paddingBottom="10dp"
-        android:textColor="@color/melanie_text"
+        android:textColor="@color/miel_text"
         android:textSize="15sp" />
 </LinearLayout>

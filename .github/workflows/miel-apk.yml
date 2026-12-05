@@ -1,17 +1,17 @@
-name: Melanie Android APK
+name: Miel Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - '.github/workflows/melanie-apk.yml'
+      - '.github/workflows/miel-apk.yml'
       - 'examples/llama.android/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: melanie-apk-${{ github.ref }}
+  group: miel-apk-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -42,14 +42,14 @@ jobs:
           "ndk;29.0.13113456"
           "cmake;3.31.6"
 
-      - name: Build Melanie debug APK
+      - name: Build Miel debug APK
         working-directory: examples/llama.android
         run: ./gradlew --no-daemon :app:assembleDebug
 
-      - name: Upload Melanie APK
+      - name: Upload Miel APK
         uses: actions/upload-artifact@v6
         with:
-          name: melanie-debug-apk
+          name: miel-debug-apk
           path: examples/llama.android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7

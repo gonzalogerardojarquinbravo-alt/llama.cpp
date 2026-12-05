@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/melanie_assistant_bubble" />
+    <solid android:color="@color/miel_assistant_bubble" />
     <corners android:topLeftRadius="6dp" android:topRightRadius="18dp" android:bottomLeftRadius="18dp" android:bottomRightRadius="18dp" />
 </shape>

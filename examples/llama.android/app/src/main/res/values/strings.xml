@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Melanie</string>
+    <string name="app_name">Miel</string>
     <string name="app_tagline">Tu IA privada, en este teléfono</string>
     <string name="model_not_selected">Modelo sin seleccionar</string>
     <string name="choose_model">Elegir modelo GGUF</string>
     <string name="change_model">Cambiar modelo</string>
     <string name="new_chat">Nueva conversación</string>
-    <string name="empty_title">Hola, soy Melanie</string>
+    <string name="empty_title">Hola, soy Miel</string>
     <string name="empty_ready_message">Tu modelo está listo. Escribe lo que tengas en mente y empezamos.</string>
-    <string name="engine_initializing">Preparando Melanie…</string>
+    <string name="engine_initializing">Preparando Miel…</string>
     <string name="empty_message">Elige un modelo GGUF para empezar. Si está en Termux, cópialo primero a Descargas. Todo se ejecuta en este teléfono.</string>
     <string name="offline_badge">PRIVADO · SIN CONEXIÓN</string>
     <string name="input_hint">Escribe un mensaje…</string>
@@ -21,9 +21,9 @@
     <string name="model_import_unknown_progress">Copiando modelo · %1$s</string>
     <string name="local_model_fallback">Modelo local</string>
     <string name="previous_model_restored">No se pudo cargar el nuevo modelo. Sigue activo el anterior.</string>
-    <string name="generation_recovered">Hubo un error. Melanie reinició el modelo; inicia una nueva conversación.</string>
+    <string name="generation_recovered">Hubo un error. Miel reinició el modelo; inicia una nueva conversación.</string>
     <string name="new_chat_loading">Reiniciando conversación…</string>
-    <string name="engine_init_failed">No se pudo iniciar el motor local. Reinicia Melanie.</string>
+    <string name="engine_init_failed">No se pudo iniciar el motor local. Reinicia Miel.</string>
     <string name="model_import_failed">No se pudo importar ese archivo. Elige un archivo GGUF legible.</string>
     <string name="model_load_failed">No se pudo cargar el modelo. Prueba con otro archivo GGUF.</string>
     <string name="not_enough_storage">No hay espacio suficiente para importar este modelo.</string>

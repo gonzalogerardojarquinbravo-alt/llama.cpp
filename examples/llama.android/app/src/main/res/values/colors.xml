@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="melanie_background">#101411</color>
-    <color name="melanie_surface">#171D19</color>
-    <color name="melanie_surface_high">#202923</color>
-    <color name="melanie_outline">#354139</color>
-    <color name="melanie_primary">#C6ED82</color>
-    <color name="melanie_primary_dark">#2A3823</color>
-    <color name="melanie_text">#F1F5EF</color>
-    <color name="melanie_text_muted">#AAB5AA</color>
-    <color name="melanie_assistant_bubble">#19221B</color>
-    <color name="melanie_user_bubble">#2A3823</color>
-    <color name="melanie_white">#FFFFFFFF</color>
+    <color name="miel_background">#101411</color>
+    <color name="miel_surface">#171D19</color>
+    <color name="miel_surface_high">#202923</color>
+    <color name="miel_outline">#354139</color>
+    <color name="miel_primary">#C6ED82</color>
+    <color name="miel_primary_dark">#2A3823</color>
+    <color name="miel_text">#F1F5EF</color>
+    <color name="miel_text_muted">#AAB5AA</color>
+    <color name="miel_assistant_bubble">#19221B</color>
+    <color name="miel_user_bubble">#2A3823</color>
+    <color name="miel_white">#FFFFFFFF</color>
 </resources>

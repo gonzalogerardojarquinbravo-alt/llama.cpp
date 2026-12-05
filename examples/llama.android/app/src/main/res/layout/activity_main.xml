@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/melanie_background">
+    android:background="@color/miel_background">
 
     <LinearLayout
         android:id="@+id/content"
@@ -35,7 +35,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="M"
-                android:textColor="@color/melanie_primary"
+                android:textColor="@color/miel_primary"
                 android:textSize="20sp" />
 
             <LinearLayout
@@ -48,8 +48,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Melanie"
-                    android:textColor="@color/melanie_text"
+                    android:text="Miel"
+                    android:textColor="@color/miel_text"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -57,7 +57,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/app_tagline"
-                    android:textColor="@color/melanie_text_muted"
+                    android:textColor="@color/miel_text_muted"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -69,7 +69,7 @@
                 android:contentDescription="@string/new_chat"
                 android:padding="11dp"
                 android:src="@drawable/ic_new_chat"
-                android:tint="@color/melanie_text_muted" />
+                android:tint="@color/miel_text_muted" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -82,13 +82,13 @@
             android:insetBottom="0dp"
             android:text="@string/choose_model"
             android:textAllCaps="false"
-            android:textColor="@color/melanie_text"
+            android:textColor="@color/miel_text"
             app:cornerRadius="16dp"
             app:icon="@drawable/ic_folder_local"
             app:iconGravity="textStart"
             app:iconPadding="12dp"
-            app:iconTint="@color/melanie_primary"
-            app:strokeColor="@color/melanie_outline"
+            app:iconTint="@color/miel_primary"
+            app:strokeColor="@color/miel_outline"
             app:strokeWidth="1dp" />
 
         <TextView
@@ -99,7 +99,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/model_not_selected"
-            android:textColor="@color/melanie_text_muted"
+            android:textColor="@color/miel_text_muted"
             android:textSize="12sp" />
 
         <ProgressBar
@@ -109,8 +109,8 @@
             android:layout_height="3dp"
             android:layout_marginTop="6dp"
             android:indeterminate="true"
-            android:indeterminateTint="@color/melanie_primary"
-            android:progressTint="@color/melanie_primary"
+            android:indeterminateTint="@color/miel_primary"
+            android:progressTint="@color/miel_primary"
             android:visibility="gone" />
 
         <FrameLayout
@@ -147,7 +147,7 @@
                     android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="M"
-                    android:textColor="@color/melanie_primary"
+                    android:textColor="@color/miel_primary"
                     android:textSize="26sp" />
 
                 <TextView
@@ -157,7 +157,7 @@
                     android:layout_marginTop="20dp"
                     android:gravity="center"
                     android:text="@string/empty_title"
-                    android:textColor="@color/melanie_text"
+                    android:textColor="@color/miel_text"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -168,7 +168,7 @@
                     android:layout_marginTop="10dp"
                     android:gravity="center"
                     android:text="@string/empty_message"
-                    android:textColor="@color/melanie_text_muted"
+                    android:textColor="@color/miel_text_muted"
                     android:textSize="14sp" />
 
                 <TextView
@@ -181,7 +181,7 @@
                     android:paddingEnd="12dp"
                     android:paddingBottom="7dp"
                     android:text="@string/offline_badge"
-                    android:textColor="@color/melanie_primary"
+                    android:textColor="@color/miel_primary"
                     android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -217,8 +217,8 @@
                 android:paddingTop="12dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="12dp"
-                android:textColor="@color/melanie_text"
-                android:textColorHint="@color/melanie_text_muted"
+                android:textColor="@color/miel_text"
+                android:textColorHint="@color/miel_text_muted"
                 android:textSize="15sp" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -228,11 +228,11 @@
                 android:contentDescription="@string/send_message"
                 android:enabled="false"
                 android:src="@drawable/ic_send"
-                app:backgroundTint="@color/melanie_primary"
+                app:backgroundTint="@color/miel_primary"
                 app:borderWidth="0dp"
                 app:elevation="0dp"
                 app:fabSize="mini"
-                app:tint="@color/melanie_background" />
+                app:tint="@color/miel_background" />
         </LinearLayout>
 
         <TextView
@@ -241,7 +241,7 @@
             android:layout_marginTop="7dp"
             android:gravity="center"
             android:text="Las respuestas se generan en tu teléfono"
-            android:textColor="@color/melanie_text_muted"
+            android:textColor="@color/miel_text_muted"
             android:textSize="10sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

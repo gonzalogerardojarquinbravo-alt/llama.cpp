@@ -322,7 +322,7 @@ internal class InferenceEngineImpl private constructor(
 
                 is InferenceEngine.State.Error -> {
                     check(_nativeInitialized) {
-                        "Native engine did not initialize; restart Melanie to recover."
+                        "Native engine did not initialize; restart Miel to recover."
                     }
                     Log.i(TAG, "Releasing resources after an inference error...")
                     _state.value = InferenceEngine.State.UnloadingModel

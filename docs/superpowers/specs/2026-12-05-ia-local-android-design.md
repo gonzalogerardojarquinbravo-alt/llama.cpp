@@ -1,4 +1,4 @@
-# Diseño: Melanie para Android
+# Diseño: Miel para Android
 
 ## Intención
 
@@ -30,9 +30,9 @@ Convertir el ejemplo Android de `llama.cpp` en una app de chat propia que ejecut
 - Estado inicial que invite a elegir un modelo; acción visible para importar/cambiar el GGUF.
 - Indicadores de modelo cargando y respuesta generándose, con opción para detener la generación si el motor existente lo permite de forma segura.
 - Acción para limpiar la conversación que reinicie también el contexto nativo.
-- Tema oscuro sobrio, nombre **Melanie** e icono sencillo, todos fáciles de cambiar después.
+- Tema oscuro sobrio, nombre **Miel** e icono sencillo, todos fáciles de cambiar después.
 - Modelo importado a almacenamiento privado de la app para que `llama.cpp` lo abra mediante una ruta local. El archivo del selector se copia; la app informará del espacio requerido y del progreso.
-- Melanie recuerda localmente el último GGUF importado para poder cargarlo al volver a abrir la app.
+- Miel recuerda localmente el último GGUF importado para poder cargarlo al volver a abrir la app.
 - Sin historial persistente en esta primera entrega: la conversación vive en la sesión y se elimina al cerrarla o limpiarla. Al cambiar de modelo, la app conserva solo la copia privada del modelo activo; el archivo original del usuario no se modifica.
 
 ## Restricciones observadas
