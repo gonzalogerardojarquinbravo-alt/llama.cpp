@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Base.Theme.AiChatSample" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.Melanie" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/melanie_primary</item>
+        <item name="colorOnPrimary">@color/melanie_background</item>
+        <item name="colorSecondary">@color/melanie_primary</item>
+        <item name="colorOnSecondary">@color/melanie_background</item>
+        <item name="colorSurface">@color/melanie_surface</item>
+        <item name="colorOnSurface">@color/melanie_text</item>
+        <item name="colorOutline">@color/melanie_outline</item>
+        <item name="android:colorAccent">@color/melanie_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/melanie_background</item>
+        <item name="android:navigationBarColor">@color/melanie_background</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
     </style>
-
-    <style name="Theme.AiChatSample" parent="Base.Theme.AiChatSample" />
+    <style name="Theme.Melanie" parent="Base.Theme.Melanie" />
 </resources>

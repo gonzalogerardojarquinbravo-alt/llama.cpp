@@ -2,6 +2,7 @@ package com.arm.aichat.internal
 
 import android.content.Context
 import android.util.Log
+import com.arm.aichat.AiChat
 import com.arm.aichat.InferenceEngine
 import com.arm.aichat.UnsupportedArchitectureException
 import com.arm.aichat.internal.InferenceEngineImpl.Companion.getInstance
@@ -60,6 +61,12 @@ internal class InferenceEngineImpl private constructor(
          * @throws IllegalArgumentException if native library path is invalid
          * @throws UnsatisfiedLinkError if library failed to load
          */
+        internal fun releaseInstance(engine: InferenceEngine) {
+            synchronized(this) {
+                if (instance === engine) instance = null
+            }
+        }
+
         internal fun getInstance(context: Context) =
             instance ?: synchronized(this) {
                 val nativeLibDir = context.applicationInfo.nativeLibraryDir
@@ -114,6 +121,8 @@ internal class InferenceEngineImpl private constructor(
     override val state: StateFlow<InferenceEngine.State> = _state.asStateFlow()
 
     private var _readyForSystemPrompt = false
+    private var _nativeLibraryLoaded = false
+    private var _nativeInitialized = false
     @Volatile
     private var _cancelGeneration = false
 
@@ -133,13 +142,20 @@ internal class InferenceEngineImpl private constructor(
                 _state.value = InferenceEngine.State.Initializing
                 Log.i(TAG, "Loading native library...")
                 System.loadLibrary("ai-chat")
+                _nativeLibraryLoaded = true
                 init(nativeLibDir)
+                _nativeInitialized = true
                 _state.value = InferenceEngine.State.Initialized
                 Log.i(TAG, "Native library loaded! System info: \n${systemInfo()}")
 
+            } catch (e: UnsatisfiedLinkError) {
+                Log.e(TAG, "Failed to load native library", e)
+                _state.value = InferenceEngine.State.Error(
+                    IllegalStateException("No se pudo iniciar el motor local.", e)
+                )
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to load native library", e)
-                throw e
+                _state.value = InferenceEngine.State.Error(e)
             }
         }
     }
@@ -188,27 +204,38 @@ internal class InferenceEngineImpl private constructor(
      *
      * TODO-han.yin: return error code if system prompt not correct processed?
      */
-    override suspend fun setSystemPrompt(prompt: String) =
-        withContext(llamaDispatcher) {
-            require(prompt.isNotBlank()) { "Cannot process empty system prompt!" }
-            check(_readyForSystemPrompt) { "System prompt must be set ** RIGHT AFTER ** model loaded!" }
-            check(_state.value is InferenceEngine.State.ModelReady) {
-                "Cannot process system prompt in ${_state.value.javaClass.simpleName}!"
-            }
+    override suspend fun setSystemPrompt(systemPrompt: String) =
+        applySystemPrompt(systemPrompt, requireInitial = true)
 
-            Log.i(TAG, "Sending system prompt...")
-            _readyForSystemPrompt = false
-            _state.value = InferenceEngine.State.ProcessingSystemPrompt
-            processSystemPrompt(prompt).let { result ->
-                if (result != 0) {
-                    RuntimeException("Failed to process system prompt: $result").also {
-                        _state.value = InferenceEngine.State.Error(it)
-                        throw it
-                    }
+    override suspend fun resetConversation(systemPrompt: String) =
+        applySystemPrompt(systemPrompt, requireInitial = false)
+
+    private suspend fun applySystemPrompt(systemPrompt: String, requireInitial: Boolean) =
+        withContext(llamaDispatcher) {
+            require(systemPrompt.isNotBlank()) { "Cannot process empty system prompt!" }
+            check(_state.value is InferenceEngine.State.ModelReady) {
+                "Cannot reset conversation in ${_state.value.javaClass.simpleName}!"
+            }
+            if (requireInitial) {
+                check(_readyForSystemPrompt) {
+                    "System prompt must be set right after model load!"
                 }
             }
-            Log.i(TAG, "System prompt processed! Awaiting user prompt...")
-            _state.value = InferenceEngine.State.ModelReady
+
+            Log.i(TAG, "Resetting conversation context...")
+            _readyForSystemPrompt = false
+            _state.value = InferenceEngine.State.ProcessingSystemPrompt
+            try {
+                processSystemPrompt(systemPrompt).let { result ->
+                    if (result != 0) {
+                        throw RuntimeException("Failed to process system prompt: $result")
+                    }
+                }
+                _state.value = InferenceEngine.State.ModelReady
+            } catch (e: Exception) {
+                _state.value = InferenceEngine.State.Error(e)
+                throw e
+            }
         }
 
     /**
@@ -230,8 +257,7 @@ internal class InferenceEngineImpl private constructor(
 
             processUserPrompt(message, predictLength).let { result ->
                 if (result != 0) {
-                    Log.e(TAG, "Failed to process user prompt: $result")
-                    return@flow
+                    throw IOException("Failed to process user prompt: $result")
                 }
             }
 
@@ -295,9 +321,15 @@ internal class InferenceEngineImpl private constructor(
                 }
 
                 is InferenceEngine.State.Error -> {
-                    Log.i(TAG, "Resetting error states...")
+                    check(_nativeInitialized) {
+                        "Native engine did not initialize; restart Melanie to recover."
+                    }
+                    Log.i(TAG, "Releasing resources after an inference error...")
+                    _state.value = InferenceEngine.State.UnloadingModel
+                    unload()
+                    _readyForSystemPrompt = false
                     _state.value = InferenceEngine.State.Initialized
-                    Log.i(TAG, "States reset!")
+                    Log.i(TAG, "Native resources released!")
                     Unit
                 }
 
@@ -313,12 +345,23 @@ internal class InferenceEngineImpl private constructor(
         _cancelGeneration = true
         runBlocking(llamaDispatcher) {
             _readyForSystemPrompt = false
-            when(_state.value) {
-                is InferenceEngine.State.Uninitialized -> {}
-                is InferenceEngine.State.Initialized -> shutdown()
-                else -> { unload(); shutdown() }
+            if (_nativeLibraryLoaded) {
+                if (_nativeInitialized) {
+                    when (_state.value) {
+                        is InferenceEngine.State.Initialized,
+                        is InferenceEngine.State.Uninitialized -> Unit
+                        else -> unload()
+                    }
+                } else {
+                    unload()
+                }
+                shutdown()
+                _nativeInitialized = false
+                _nativeLibraryLoaded = false
             }
+            _state.value = InferenceEngine.State.Uninitialized
         }
         llamaScope.cancel()
+        AiChat.releaseInferenceEngine(this)
     }
 }
